@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1e1e1e;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+#tab-bar {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    background-color: #252526;
+    border-bottom: 1px solid #3c3c3c;
+    padding: 0 8px;
+    -webkit-app-region: drag;
+}
+
+#tabs {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-app-region: no-drag;
+}
+
+#tabs::-webkit-scrollbar {
+    height: 4px;
+}
+
+#tabs::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 2px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    height: 32px;
+    background-color: #2d2d2d;
+    color: #cccccc;
+    font-size: 12px;
+    cursor: pointer;
+    border-right: 1px solid #3c3c3c;
+    white-space: nowrap;
+    min-width: 100px;
+    max-width: 200px;
+}
+
+.tab:hover {
+    background-color: #383838;
+}
+
+.tab.active {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border-bottom: 2px solid #007acc;
+}
+
+.tab-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-close {
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    font-size: 14px;
+    color: #888;
+}
+
+.tab-close:hover {
+    background-color: #4b4b4b;
+    color: #fff;
+}
+
+#add-tab {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-left: 4px;
+    -webkit-app-region: no-drag;
+}
+
+#add-tab:hover {
+    background-color: #4b4b4b;
+    color: #fff;
+}
+
+#terminals {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+.terminal-pane {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #3c3c3c;
+    overflow: hidden;
+}
+
+.terminal-pane.active {
+    border-color: #007acc;
+    box-shadow: inset 0 0 0 1px #007acc;
+}
+
+.terminal-container {
+    flex: 1;
+    padding: 4px;
+    background-color: #1e1e1e;
+}
+
+.terminal-pane .xterm {
+    height: 100%;
+}
+
+.terminal-pane .xterm-viewport {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.terminal-pane .xterm-viewport::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal-pane .xterm-viewport::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.terminal-pane .xterm-viewport::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.terminal-pane .xterm-viewport::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.terminal-status {
+    position: absolute;
+    bottom: 4px;
+    right: 8px;
+    font-size: 10px;
+    color: #666;
+    pointer-events: none;
+}
+
+.split-handle {
+    position: absolute;
+    background-color: #3c3c3c;
+    z-index: 100;
+}
+
+.split-handle:hover {
+    background-color: #007acc;
+}
+
+.split-handle.horizontal {
+    width: 4px;
+    cursor: col-resize;
+}
+
+.split-handle.vertical {
+    height: 4px;
+    cursor: row-resize;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #666;
+}
+
+.empty-state h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: #888;
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.empty-state button {
+    padding: 10px 20px;
+    background-color: #007acc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.empty-state button:hover {
+    background-color: #005a9e;
+}
